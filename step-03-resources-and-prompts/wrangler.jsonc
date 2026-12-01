@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  // Today's date. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    {
+      // The code reads and writes notes through env.NOTES.
+      "binding": "NOTES",
+      // Created with: npx wrangler kv namespace create NOTES
+      "id": "bc98bb910e504b20b98c593682f6e948"
+    }
+  ]
+}
