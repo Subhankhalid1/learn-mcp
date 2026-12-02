@@ -1,0 +1,18 @@
+# Copy this file to .dev.vars for local development (wrangler dev). .dev.vars is
+# ignored by git, so real values never get committed. Deployed values are set with
+# `npx wrangler secret put <NAME>`, never in a file.
+
+# Signs and encrypts Better Auth's cookies and tokens. At least 32 characters, random.
+# Make one with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-long-random-string-from-openssl-rand-base64-32
+
+# The address Better Auth runs at. Locally, the address `wrangler dev` prints.
+BETTER_AUTH_URL=http://localhost:8787
+
+# Dynamic Client Registration lets anyone register a client, so keep it "false" unless
+# a client cannot connect with Client ID Metadata Documents. Use "true" only to try it.
+ALLOW_DYNAMIC_CLIENT_REGISTRATION=false
+
+# Optional. Single sign-on needs identity providers that you have reviewed and approved, as JSON,
+# each with the email domains it may speak for. Leave it empty or "[]" for none.
+# SSO_APPROVED_IDPS=[{"organizationId":"<the company id>","origin":"https://acme.okta.com","domains":["acme.com"]}]
