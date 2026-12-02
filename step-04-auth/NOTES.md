@@ -1,5 +1,7 @@
 Live MCP URL: https://learn-mcp-step-04.mcp-forall.workers.dev/mcp
 
+Project defence recording: https://www.loom.com/share/82a79d45ba2f4f0fbb1da5a74e75e6b4
+
 # Step 04 notes: Authorization with Better Auth and D1
 
 Status after instruction 9 (single sign-on, which is optional, deployed, and switched off until a company is approved): Better Auth runs in the Worker on D1, **`/mcp` requires a valid access token**, every tool knows who is calling, **each person sees only their own notes**, an admin-only tool lists a company's members, and a company can bring its own identity provider so its staff sign in with their company accounts.
