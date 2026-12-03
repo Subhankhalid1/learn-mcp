@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  // Today's date. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+  "compatibility_date": "2026-12-02",
+  // Settings that are not secret. The secret (BETTER_AUTH_SECRET) is set with
+  // `npx wrangler secret put BETTER_AUTH_SECRET`, and never written in a file.
+  "vars": {
+    // The public address of this Worker. Better Auth builds every sign-in and OAuth
+    // address from it, and it is the issuer of the access tokens.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.mcp-forall.workers.dev",
+    // Off: only Client ID Metadata Documents from Claude and ChatGPT are accepted.
+    "ALLOW_DYNAMIC_CLIENT_REGISTRATION": "false",
+    // Single sign-on: the company identity providers Stockroom has reviewed and approved, as JSON,
+    // each with the email domains it may speak for. Empty means no single sign-on at all. Example:
+    //   [{"organizationId":"<the company id>","origin":"https://acme.okta.com","domains":["acme.com"]}]
+    // See NOTES.md before adding one. A mistake in this value switches SSO off.
+    "SSO_APPROVED_IDPS": "[]"
+  },
+  // Better Auth's database: users, sessions, companies, members and OAuth records.
+  // D1 holds auth data only. Sales data is in Neon.
+  "d1_databases": [
+    {
+      // The code reads and writes auth data through env.DB.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-06-auth",
+      // Created with: npx wrangler d1 create learn-mcp-step-06-auth
+      "database_id": "2f8f89e8-5a3d-41ef-9f05-9c8e028c0b0c",
+      // The SQL files that create the tables, applied in order.
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Hyperdrive pools connections to the Neon branch step-06, signing in as stockroom_connector.
+  // The password is stored in Hyperdrive, not here. Query caching is OFF: see NOTES.md.
+  // Created with: npx wrangler hyperdrive create learn-mcp-step-06 --connection-string=... --caching-disabled
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "0f3f7f11a0ad45b6ad051ef32c44f020" }]
+}

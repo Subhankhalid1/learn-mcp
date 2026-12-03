@@ -1,0 +1,38 @@
+{
+  "name": "learn-mcp-step-06",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run && npm run test:matrix",
+    "test:matrix": "vitest run -c vitest.matrix.config.ts",
+    "typecheck": "wrangler types && tsc",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test:db": "node db-tests/roles.test.mjs",
+    "db:seed": "node scripts/seed-company.mjs",
+    "db:generate": "npx -y auth@latest generate --config scripts/auth-schema.config.ts --output scripts/schema.generated.sql -y",
+    "db:migrate:local": "wrangler d1 migrations apply learn-mcp-step-06-auth --local",
+    "db:migrate:remote": "wrangler d1 migrations apply learn-mcp-step-06-auth --remote"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/sso": "1.7.29",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.29",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.2",
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.170.0"
+  }
+}
